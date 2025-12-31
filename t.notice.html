@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Teacher Notice</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  margin:0;
+  font-family:Segoe UI, sans-serif;
+  background:#f6f1eb;
+}
+.header{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:12px;
+  background:#ffe0c7;
+}
+.header img{
+  width:40px;height:40px;border-radius:50%;
+}
+.notice{
+  background:white;
+  margin:15px;
+  border-radius:18px;
+  box-shadow:0 4px 10px rgba(0,0,0,.1);
+  overflow:hidden;
+}
+.notice img{
+  width:100%;
+  height:200px;
+  object-fit:cover;
+}
+.notice-content{
+  padding:12px;
+}
+.notice-content h4{
+  margin:0;
+  color:#8f3d1e;
+}
+.notice-content p{
+  font-size:12px;
+  color:#555;
+}
+.notice-content a{
+  display:inline-block;
+  margin-top:8px;
+  background:#b4532a;
+  color:white;
+  padding:8px 16px;
+  border-radius:20px;
+  text-decoration:none;
+  font-size:14px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+  <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png">
+  <h3>Teacher Notice</h3>
+</div>
+
+<div class="notice" id="noticeBox">
+  <img id="nImg">
+  <div class="notice-content">
+    <h4 id="nTitle"></h4>
+    <p id="nTime"></p>
+    <a id="nLink" target="_blank">Open Link</a>
+  </div>
+</div>
+
+<script>
+let data = JSON.parse(localStorage.getItem("noticeData"));
+
+if(data){
+  nImg.src = data.image;
+  nTitle.innerText = data.title;
+  nTime.innerText = data.time;
+  nLink.href = data.link;
+}else{
+  document.getElementById("noticeBox").innerHTML =
+  "<p style='padding:20px;text-align:center;'>No Notice Available</p>";
+}
+</script>
+
+</body>
+</html>

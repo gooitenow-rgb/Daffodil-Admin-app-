@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Admin Notice</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  margin:0;
+  font-family:Segoe UI, sans-serif;
+  background:#f6f1eb;
+}
+.header{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:12px;
+  background:#ffe0c7;
+}
+.header img{
+  width:40px;height:40px;border-radius:50%;
+}
+.form{
+  background:white;
+  margin:15px;
+  padding:18px;
+  border-radius:18px;
+  box-shadow:0 4px 12px rgba(0,0,0,.15);
+}
+.form input{
+  width:100%;
+  padding:12px;
+  margin-bottom:12px;
+  border-radius:12px;
+  border:1px solid #ccc;
+}
+.form button{
+  width:100%;
+  padding:12px;
+  border:none;
+  border-radius:20px;
+  font-size:15px;
+  margin-top:6px;
+}
+.save{background:#b4532a;color:white;}
+.edit{background:#2a7db4;color:white;}
+.delete{background:#b42a2a;color:white;}
+.preview img{
+  width:100%;
+  margin-top:10px;
+  border-radius:12px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+  <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png">
+  <h3>Admin Notice</h3>
+</div>
+
+<div class="form">
+  <input type="text" id="title" placeholder="Notice Title / Description">
+  <input type="file" id="image" accept="image/*">
+  <input type="text" id="link" placeholder="Open Link URL">
+
+  <button class="save" onclick="saveNotice()">Save Notice</button>
+  <button class="edit" onclick="loadNotice()">Edit Notice</button>
+  <button class="delete" onclick="deleteNotice()">Delete Notice</button>
+
+  <div class="preview">
+    <img id="preview">
+  </div>
+</div>
+
+<script>
+let imgData="";
+
+document.getElementById("image").addEventListener("change",function(){
+  let reader=new FileReader();
+  reader.onload=function(){
+    imgData=reader.result;
+    preview.src=imgData;
+  }
+  reader.readAsDataURL(this.files[0]);
+});
+
+function saveNotice(){
+  let notice={
+    title:title.value,
+    image:imgData,
+    link:link.value,
+    time:new Date().toLocaleString()
+  };
+  localStorage.setItem("noticeData",JSON.stringify(notice));
+  alert("Notice Saved");
+}
+
+function loadNotice(){
+  let data=JSON.parse(localStorage.getItem("noticeData"));
+  if(data){
+    title.value=data.title;
+    link.value=data.link;
+    preview.src=data.image;
+    imgData=data.image;
+  }
+}
+
+function deleteNotice(){
+  localStorage.removeItem("noticeData");
+  alert("Notice Deleted");
+  location.reload();
+}
+</script>
+
+</body>
+</html>

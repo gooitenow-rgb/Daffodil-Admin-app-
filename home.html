@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Teacher Dashboard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Segoe UI, sans-serif;
+}
+
+body{
+  background:linear-gradient(135deg,#f9c66b,#f3a24f);
+}
+
+.app{
+  max-width:390px;
+  margin:auto;
+  min-height:100vh;
+  background:#fff3ea;
+  border-radius:22px;
+  overflow:hidden;
+}
+
+/* HEADER */
+.header{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:14px;
+  background:#ffe0c7;
+}
+
+.header img{
+  width:46px;
+  height:46px;
+  border-radius:50%;
+}
+
+.header h3{
+  font-size:16px;
+}
+
+.header p{
+  font-size:13px;
+  color:#555;
+}
+
+/* TOP BANNER */
+.banner img{
+  width:100%;
+  height:130px;
+  object-fit:cover;
+}
+
+/* RED BAR */
+.redbar{
+  background:#b40000;
+  color:white;
+  text-align:center;
+  padding:8px;
+  font-weight:600;
+}
+
+/* SECTION */
+.section{
+  padding:14px;
+}
+
+.section h4{
+  color:#8f3d1e;
+  margin-bottom:10px;
+}
+
+/* GRID */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+}
+
+/* CARD */
+.card{
+  background:#ffd7bd;
+  border-radius:16px;
+  padding:14px 6px;
+  text-align:center;
+  text-decoration:none;
+  color:#000;
+}
+
+.card img{
+  width:42px;
+  height:42px;
+  margin-bottom:6px;
+}
+
+.card span{
+  display:block;
+  font-size:12px;
+}
+
+/* SLIDER */
+.slider{
+  position:relative;
+  height:140px;
+  margin:14px;
+  border-radius:16px;
+  overflow:hidden;
+}
+
+.slider img{
+  position:absolute;
+  width:100%;
+  height:140px;
+  object-fit:cover;
+  opacity:0;
+  transition:.6s;
+}
+
+.slider img.active{
+  opacity:1;
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<!-- HEADER -->
+<div class="header">
+  <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png">
+  <div>
+    <h3>Welcome : Admin</h3>
+    <p>Code : 255</p>
+  </div>
+</div>
+
+<!-- BANNER -->
+<div class="banner">
+  <img src="banner.png">
+</div>
+
+<!-- RED BAR -->
+<div class="redbar">TEACHER DASHBOARD</div>
+
+<!-- TEACHER UPDATE -->
+<div class="section">
+<h4>Teacher Update</h4>
+
+<div class="grid">
+
+<a class="card" href="admin-teacher-notice.html">
+<img src="https://cdn-icons-png.flaticon.com/512/1827/1827370.png">
+<span>Notice Upload</span>
+</a>
+
+<a class="card" href="t.notice.html">
+<img src="https://cdn-icons-png.flaticon.com/512/709/709612.png">
+<span>Notice View</span>
+</a>
+
+<a class="card" href="chat.login.html">
+<img src="https://cdn-icons-png.flaticon.com/512/2462/2462719.png">
+<span>Chat</span>
+</a>
+
+<a class="card" href="fee.html">
+<img src="https://cdn-icons-png.flaticon.com/512/3135/3135706.png">
+<span>Student Fee</span>
+</a>
+
+<a class="card" href="result.html">
+<img src="https://cdn-icons-png.flaticon.com/512/942/942748.png">
+<span>S Result</span>
+</a>
+
+</div>
+</div>
+
+<!-- STUDENT UPDATE -->
+<div class="section">
+<h4>Student Update</h4>
+
+<div class="grid">
+
+<a class="card" href="homework-up.html">
+<img src="https://cdn-icons-png.flaticon.com/512/1828/1828817.png">
+<span>HW Upload</span>
+</a>
+
+<a class="card" href="homework.html">
+<img src="https://cdn-icons-png.flaticon.com/512/2991/2991148.png">
+<span>HW View</span>
+</a>
+
+<a class="card" href="s.notice.up.html">
+<img src="https://cdn-icons-png.flaticon.com/512/1827/1827370.png">
+<span>Notice Upload</span>
+</a>
+
+<a class="card" href="s.notice.html">
+<img src="https://cdn-icons-png.flaticon.com/512/2875/2875430.png">
+<span>Notice View</span>
+</a>
+
+<a class="card" href="post-uplode.html">
+<img src="https://cdn-icons-png.flaticon.com/512/2921/2921222.png">
+<span>Post Upload</span>
+</a>
+
+<a class="card" href="post.html">
+<img src="https://cdn-icons-png.flaticon.com/512/1827/1827379.png">
+<span>Post View</span>
+</a>
+
+</div>
+</div>
+
+<!-- IMAGE SLIDER -->
+<div class="slider">
+  <img class="active" src="1.png">
+  <img src="2.png">
+  <img src="3.png">
+  <img src="4.png">
+</div>
+
+</div>
+
+<script>
+let slides=document.querySelectorAll(".slider img");
+let i=0;
+setInterval(()=>{
+  slides[i].classList.remove("active");
+  i=(i+1)%slides.length;
+  slides[i].classList.add("active");
+},3000);
+</script>
+
+</body>
+</html>
